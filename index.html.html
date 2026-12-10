@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Póster Defensa Magíster (90 × 120 cm) - UPLA / Duoc UC</title>
+  <style>
+    :root {
+      --bg-pearl: #F8F9FA;
+      --navy: #002B49;      /* Primario Institucional */
+      --teal: #008080;      /* Secundario DUA / Inclusión */
+      --cyan: #0288D1;      /* Acento DUA */
+      --graphite: #1A1A1A;  /* Texto principal */
+      --muted: #4A5568;
+      --red-alert: #C62828; /* Contraste visual nudos críticos */
+      --red-soft: #FFEBEE;
+      --teal-soft: #E0F2F1;
+      --blue-soft: #E1F5FE;
+      --border-light: #CBD5E1;
+      --white: #FFFFFF;
+    }
+
+    @page {
+      size: 90cm 120cm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1E293B;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--graphite);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Barra flotante de herramientas (oculta al imprimir) */
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 9999;
+      background: rgba(0, 43, 73, 0.96);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .toolbar button {
+      background: #0288D1;
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .toolbar button.btn-secondary {
+      background: #334155;
+      border: 1px solid #64748B;
+    }
+
+    .toolbar button.btn-export {
+      background: #008080;
+      border: 1px solid #80CBC4;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* LIENZO MAESTRO 90 cm × 120 cm */
+    .poster-canvas {
+      width: 90cm;
+      height: 120cm;
+      background-color: var(--bg-pearl);
+      padding: 3cm; /* Márgenes de seguridad exactos de 3 cm */
+      display: flex;
+      flex-direction: column;
+      gap: 1.6cm;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      zoom: 0.28;
+    }
+
+    /* ==================== CABECERA INSTITUCIONAL ==================== */
+    .header-box {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 0.55cm;
+      padding: 0.95cm 1.2cm;
+      border-bottom: 0.45cm solid var(--teal);
+      display: grid;
+      grid-template-columns: 15.5cm 1fr 15.5cm;
+      align-items: center;
+      gap: 1cm;
+      min-height: 15.5cm;
+      flex-shrink: 0;
+    }
+
+    .logo-frame {
+      background: var(--white);
+      border-radius: 0.4cm;
+      height: 7.8cm;
+      padding: 0.45cm 0.65cm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0.3cm 0.8cm rgba(0, 0, 0, 0.28);
+      border-top: 0.25cm solid var(--cyan);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .logo-frame.duoc {
+      border-top-color: var(--teal);
+    }
+
+    .logo-frame.duoc.dark-bg {
+      background: #000000;
+    }
+
+    .logo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25cm;
+      border: 0.12cm dashed var(--cyan);
+      border-radius: 0.3cm;
+      width: 100%;
+      height: 100%;
+      padding: 0.3cm;
+    }
+
+    .logo-fallback .sigla {
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      font-size: 38pt;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .logo-fallback .click-hint {
+      font-family: Arial, sans-serif;
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--cyan);
+      background: var(--blue-soft);
+      padding: 0.2cm 0.5cm;
+      border-radius: 0.2cm;
+    }
+
+    .header-content {
+      text-align: center;
+    }
+
+    .header-content h1 {
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      font-size: 62pt;
+      line-height: 1.08;
+      letter-spacing: -0.4px;
+      color: var(--white);
+      margin-bottom: 0.45cm;
+    }
+
+    .header-content .subtitle {
+      font-family: "Trebuchet MS", sans-serif;
+      font-style: italic;
+      font-size: 31pt;
+      color: #B2EBF2;
+      line-height: 1.18;
+      margin-bottom: 0.55cm;
+      font-weight: 700;
+    }
+
+    .header-content .authors {
+      font-family: Arial, sans-serif;
+      font-size: 25.5pt;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2cm;
+    }
+
+    .header-content .meta {
+      font-family: Arial, sans-serif;
+      font-size: 21.5pt;
+      color: #E2E8F0;
+      line-height: 1.25;
+    }
+
+    /* ==================== 3 COLUMNAS DE BARRIDO VISUAL ==================== */
+    .grid-3cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2cm; /* Medianiles exactos de 2 cm */
+      flex: 1;
+      min-height: 0;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3cm;
+      height: 100%;
+    }
+
+    .col-flag {
+      background: var(--teal);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      font-size: 30pt;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 0.48cm 0.7cm;
+      border-radius: 0.4cm;
+      flex-shrink: 0;
+    }
+
+    .col-flag.navy { background: var(--navy); }
+    .col-flag.cyan { background: var(--cyan); }
+
+    .caja {
+      background: var(--white);
+      border: 0.08cm solid var(--border-light);
+      border-radius: 0.48cm;
+      overflow: hidden;
+      box-shadow: 0 0.2cm 0.6cm rgba(0, 43, 73, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .caja.flex-fill {
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .caja-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.6cm 0.85cm;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 44pt;
+      font-weight: 800;
+      line-height: 1.14;
+      display: flex;
+      align-items: center;
+      gap: 0.45cm;
+    }
+
+    .caja-header.teal { background: var(--teal); }
+    .caja-header.cyan { background: var(--cyan); }
+
+    .caja-num {
+      background: var(--white);
+      color: var(--navy);
+      font-family: Arial, sans-serif;
+      font-size: 36pt;
+      font-weight: 900;
+      width: 1.7cm;
+      height: 1.7cm;
+      border-radius: 0.32cm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .caja-body {
+      padding: 0.85cm 0.95cm;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55cm;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .txt {
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 31pt;
+      line-height: 1.15;
+      color: var(--graphite);
+    }
+
+    .txt strong { color: var(--navy); }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5cm;
+    }
+
+    .bullet-list li {
+      font-size: 30pt;
+      line-height: 1.16;
+      padding-left: 0.9cm;
+      position: relative;
+      color: var(--graphite);
+    }
+
+    .bullet-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: -0.05cm;
+      color: var(--teal);
+      font-size: 34pt;
+      font-weight: 900;
+    }
+
+    .bullet-list li strong { color: var(--navy); }
+
+    .callout {
+      background: var(--teal-soft);
+      border-left: 0.35cm solid var(--teal);
+      padding: 0.55cm 0.75cm;
+      border-radius: 0 0.35cm 0.35cm 0;
+    }
+
+    .callout.blue {
+      background: var(--blue-soft);
+      border-left-color: var(--cyan);
+    }
+
+    .callout.alert {
+      background: var(--red-soft);
+      border-left-color: var(--red-alert);
+    }
+
+    .callout-title {
+      font-family: Arial, sans-serif;
+      font-size: 29pt;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 0.18cm;
+    }
+
+    .callout.alert .callout-title { color: var(--red-alert); }
+
+    .obj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4cm;
+    }
+
+    .obj-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45cm;
+      background: #F1F5F9;
+      padding: 0.45cm 0.6cm;
+      border-radius: 0.3cm;
+      font-size: 29pt;
+      line-height: 1.15;
+    }
+
+    .obj-badge {
+      background: var(--teal);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      font-size: 25pt;
+      width: 1.2cm;
+      height: 1.2cm;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .metod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45cm;
+    }
+
+    .metod-pill {
+      background: var(--blue-soft);
+      border-top: 0.22cm solid var(--cyan);
+      padding: 0.45cm;
+      border-radius: 0.3cm;
+      text-align: center;
+    }
+
+    .metod-pill strong {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 30pt;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .metod-pill span {
+      font-size: 22.5pt;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.15;
+      display: block;
+      margin-top: 0.1cm;
+    }
+
+    .chart-box {
+      background: #FFFFFF;
+      border: 0.08cm solid var(--border-light);
+      border-radius: 0.4cm;
+      padding: 0.55cm;
+    }
+
+    .chart-title {
+      font-family: Arial, sans-serif;
+      font-size: 28pt;
+      font-weight: 900;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 0.35cm;
+    }
+
+    .paradoja-strip {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 0.4cm;
+      padding: 0.65cm 0.8cm;
+      border-left: 0.4cm solid #FFB800;
+    }
+
+    .paradoja-strip h4 {
+      font-family: Arial, sans-serif;
+      font-size: 29pt;
+      color: #80CBC4;
+      margin-bottom: 0.2cm;
+      font-weight: 900;
+    }
+
+    .paradoja-strip p {
+      font-size: 28pt;
+      line-height: 1.18;
+      color: #F8FAFC;
+    }
+
+    .shift-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.1cm 1fr;
+      gap: 0.3cm;
+      align-items: center;
+    }
+
+    .shift-card {
+      border-radius: 0.4cm;
+      padding: 0.6cm;
+      height: 100%;
+    }
+
+    .shift-old {
+      background: var(--red-soft);
+      border: 0.1cm dashed var(--red-alert);
+    }
+
+    .shift-new {
+      background: var(--teal-soft);
+      border: 0.12cm solid var(--teal);
+    }
+
+    .shift-card h5 {
+      font-family: Arial, sans-serif;
+      font-size: 27pt;
+      font-weight: 900;
+      margin-bottom: 0.35cm;
+    }
+
+    .shift-old h5 { color: var(--red-alert); }
+    .shift-new h5 { color: var(--teal); }
+
+    .shift-flow {
+      font-size: 25.5pt;
+      line-height: 1.22;
+      color: var(--graphite);
+      font-weight: 600;
+    }
+
+    .shift-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      font-size: 22pt;
+      color: var(--navy);
+    }
+
+    .course-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5cm;
+    }
+
+    .cs-card {
+      background: var(--teal-soft);
+      border-top: 0.25cm solid var(--teal);
+      border-radius: 0.35cm;
+      padding: 0.55cm;
+    }
+
+    .cs-card strong {
+      font-family: Arial, sans-serif;
+      font-size: 35pt;
+      color: var(--navy);
+      display: block;
+      font-weight: 900;
+    }
+
+    .cs-card span {
+      font-size: 24.5pt;
+      line-height: 1.15;
+      color: var(--graphite);
+      display: block;
+      margin-top: 0.15cm;
+    }
+
+    .ladder-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.3cm;
+      margin-top: 0.2cm;
+    }
+
+    .ladder-step {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 0.3cm;
+      padding: 0.4cm 0.2cm;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 22.5pt;
+      font-weight: 700;
+      border-bottom: 0.2cm solid var(--cyan);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45cm;
+    }
+
+    .kpi-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 0.4cm;
+      padding: 0.55cm 0.35cm;
+      text-align: center;
+      border-bottom: 0.25cm solid var(--teal);
+    }
+
+    .kpi-box .big {
+      font-family: Arial, sans-serif;
+      font-size: 44pt;
+      font-weight: 900;
+      color: #80CBC4;
+      line-height: 1;
+    }
+
+    .kpi-box .lbl {
+      font-size: 23pt;
+      line-height: 1.15;
+      margin-top: 0.25cm;
+      color: #F8FAFC;
+    }
+
+    .refs-qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 7.8cm;
+      gap: 0.7cm;
+      align-items: center;
+    }
+
+    .apa-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32cm;
+    }
+
+    .apa-list li {
+      font-family: Arial, sans-serif;
+      font-size: 22pt;
+      line-height: 1.24;
+      color: var(--graphite);
+      padding-left: 0.65cm;
+      text-indent: -0.65cm;
+    }
+
+    .qr-card {
+      background: var(--blue-soft);
+      border: 0.14cm dashed var(--navy);
+      border-radius: 0.45cm;
+      padding: 0.45cm;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3cm;
+      cursor: pointer;
+    }
+
+    .qr-card img {
+      width: 5.5cm;
+      height: 5.5cm;
+      object-fit: contain;
+    }
+
+    .qr-card .qr-label {
+      font-family: Arial, sans-serif;
+      font-size: 21pt;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .poster-canvas {
+        zoom: 1 !important;
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Inputs ocultos para selección directa -->
+  <input id="file-upla" class="hidden-input" type="file" accept="image/*" onchange="loadImage(event, 'img-upla', 'fb-upla')" />
+  <input id="file-duoc" class="hidden-input" type="file" accept="image/*" onchange="loadImage(event, 'img-duoc', 'fb-duoc')" />
+  <input id="file-qr"   class="hidden-input" type="file" accept="image/*" onchange="loadImage(event, 'img-qr', 'svg-qr')" />
+
+  <!-- Barra de Control -->
+  <div class="toolbar no-print">
+    <span><strong>Póster 90×120 cm</strong></span>
+    <button class="btn-secondary" onclick="document.getElementById('file-upla').click()">📁 Cargar UPLA</button>
+    <button class="btn-secondary" onclick="document.getElementById('file-duoc').click()">📁 Cargar Duoc</button>
+    <button class="btn-secondary" onclick="toggleDuocBg()">🎨 Fondo Duoc: Blanco/Negro</button>
+    <button class="btn-secondary" onclick="document.getElementById('file-qr').click()">📁 Cargar QR</button>
+    <button onclick="setZoom(0.24)">24%</button>
+    <button onclick="setZoom(0.35)">35%</button>
+    <button class="btn-export" onclick="window.print()">🖨️ Exportar PDF (90 × 120 cm)</button>
+  </div>
+
+  <main class="poster-canvas" id="poster">
+
+    <!-- ==================== CABECERA INSTITUCIONAL ==================== -->
+    <header class="header-box">
+      <!-- LOGO UPLA IZQUIERDA (clic directo para cargar imagen) -->
+      <div class="logo-frame" onclick="document.getElementById('file-upla').click()" title="Haz clic para insertar el logo UPLA">
+        <img id="img-upla" src="logo-upla.png" alt="Logo Universidad de Playa Ancha"
+             onerror="this.style.display='none'; document.getElementById('fb-upla').style.display='flex';" />
+        <div id="fb-upla" class="logo-fallback" style="display:none;">
+          <div class="sigla">UPLA</div>
+          <div class="click-hint no-print">Clic aquí: cargar logo UPLA</div>
+        </div>
+      </div>
+
+      <!-- CENTRO CABECERA -->
+      <div class="header-content">
+        <h1>PLAN PILOTO DE FORMACIÓN DOCENTE: CONFECCIÓN DE SYLLABUS DESDE UNA PERSPECTIVA INCLUSIVA</h1>
+        <div class="subtitle">Confección de Syllabus desde una perspectiva Inclusiva: DUA y barreras en la enseñanza del Inglés</div>
+        <div class="authors">Autores: Álvarez, J., Cavieres, T., Kusjanovic, C., Guajardo, M., y Muñoz, F.</div>
+        <div class="meta">
+          Profesor Guía: <strong>Mg. Eugenio Contreras Tello</strong> &nbsp;|&nbsp; Magíster en Educación Inclusiva<br>
+          Escuela de Postgrado, Facultad de Ciencias de la Educación, Universidad de Playa Ancha
+        </div>
+      </div>
+
+      <!-- LOGO DUOC UC DERECHA (clic directo para cargar imagen) -->
+      <div id="duoc-frame" class="logo-frame duoc" onclick="document.getElementById('file-duoc').click()" title="Haz clic para insertar el logo Duoc UC">
+        <img id="img-duoc" src="logo-duoc.png" alt="Logo Duoc UC"
+             onerror="this.style.display='none'; document.getElementById('fb-duoc').style.display='flex';" />
+        <div id="fb-duoc" class="logo-fallback" style="display:none;">
+          <div class="sigla">Duoc UC</div>
+          <div class="click-hint no-print">Clic aquí: cargar logo Duoc UC</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 3 COLUMNAS VERTICALES ==================== -->
+    <section class="grid-3cols">
+
+      <!-- ░░░░░░░░░░ COLUMNA 1: EL PROBLEMA Y EL SUSTENTO TEÓRICO ░░░░░░░░░░ -->
+      <div class="column">
+        <div class="col-flag navy">Columna 1: Fundamento Teórico</div>
+
+        <article class="caja">
+          <div class="caja-header">
+            <div class="caja-num">1</div>
+            <span>Introducción y Justificación Situada</span>
+          </div>
+          <div class="caja-body">
+            <ul class="bullet-list">
+              <li><strong>Enfoque de Derechos:</strong> La inclusión en la Educación Superior técnico-profesional (Leyes N° 21.091 y 21.545) trasciende el modelo médico-deficitario, asumiéndose como justicia social orientada a la remoción de Barreras para el Aprendizaje y la Participación (BAP) (Echeita y Ainscow, 2011).</li>
+              <li><strong>El Contexto de Sede:</strong> El Programa Transversal de Inglés atiende cursos de alta matrícula caracterizados por desfases formativos de base, alta tasa de gratuidad, compatibilización trabajo-estudio y neurodivergencias no diagnosticadas.</li>
+            </ul>
+            <div class="callout alert">
+              <div class="callout-title">El Nudo Crítico</div>
+              <p class="txt">La respuesta institucional tradicional ha dependido de adaptaciones curriculares individuales y reactivas, saturando al docente y desprotegiendo a los estudiantes sin diagnóstico formal.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="caja">
+          <div class="caja-header teal">
+            <div class="caja-num">2</div>
+            <span>Marco Conceptual Estructurante</span>
+          </div>
+          <div class="caja-body">
+            <ul class="bullet-list">
+              <li><strong>Justicia Educativa Tridimensional:</strong> Distribución equitativa de recursos, reconocimiento cultural de la diversidad y participación vinculante en el aula (Venegas-Ramos y Sánchez, 2024).</li>
+              <li><strong>Teoría de la Actividad (CHAT):</strong> El <em>syllabus</em> opera como un artefacto mediador entre las exigencias normativo-institucionales y las prácticas pedagógicas reales (Gauthier et al., 2025).</li>
+              <li><strong>Syllabus Centrado en el Aprendizaje:</strong> Sustitución del lenguaje administrativo-burocrático por un encuadre transparente, empático y diversificado desde el primer día (Young-Jones et al., 2021).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="caja flex-fill">
+          <div class="caja-header">
+            <div class="caja-num">3</div>
+            <span>Objetivos del Plan de Mejora</span>
+          </div>
+          <div class="caja-body">
+            <div class="callout blue">
+              <div class="callout-title">Objetivo General</div>
+              <p class="txt">Fortalecer las competencias pedagógicas del profesorado de inglés en Duoc UC Valparaíso mediante un plan piloto <em>b-learning</em> de 40 horas centrado en la confección del syllabus bajo enfoque DUA, removiendo preventivamente barreras didácticas y evaluativas e instalando Comunidades de Aprendizaje Profesional (CAP).</p>
+            </div>
+            <div class="obj-list">
+              <div class="obj-item"><div class="obj-badge">1</div><span>Desarrollar competencias en DUA y diversificación curricular accesible.</span></div>
+              <div class="obj-item"><div class="obj-badge">2</div><span>Codiseñar el syllabus y sus instrumentos evaluativos auténticos.</span></div>
+              <div class="obj-item"><div class="obj-badge">3</div><span>Institucionalizar el trabajo colaborativo en comunidades docentes (CAP).</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ░░░░░░░░░░ COLUMNA 2: METODOLOGÍA Y EVIDENCIA DIAGNÓSTICA ░░░░░░░░░░ -->
+      <div class="column">
+        <div class="col-flag cyan">Columna 2: Evidencia y Resultados</div>
+
+        <article class="caja">
+          <div class="caja-header cyan">
+            <div class="caja-num">4</div>
+            <span>Metodología de Investigación-Acción</span>
+          </div>
+          <div class="caja-body">
+            <div class="metod-grid">
+              <div class="metod-pill">
+                <strong>Mixto</strong>
+                <span>Secuencial Participativo</span>
+              </div>
+              <div class="metod-pill">
+                <strong>Censo 2026</strong>
+                <span>Docentes Inglés Valparaíso</span>
+              </div>
+              <div class="metod-pill">
+                <strong>Likert 1–4</strong>
+                <span>Cuestionario Validado</span>
+              </div>
+            </div>
+            <p class="txt">
+              Cuestionario institucional validado (en escala Likert 1 a 4) estructurado en <strong>5 dimensiones</strong>: normativa, diseño instruccional, diversificación evaluativa, mapeo de BAP y condiciones de tiempo laboral.
+            </p>
+          </div>
+        </article>
+
+        <article class="caja flex-fill">
+          <div class="caja-header">
+            <div class="caja-num">5</div>
+            <span>Hallazgos Empíricos Centrales</span>
+          </div>
+          <div class="caja-body">
+            <div class="chart-box">
+              <div class="chart-title">Gráfico de Barras Comparativo: Nudos Críticos vs. Co-diseño (Escala 1–4)</div>
+              <svg viewBox="0 0 740 365" width="100%" xmlns="http://www.w3.org/2000/svg">
+                <line x1="80" y1="35" x2="710" y2="35" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6,6"/>
+                <line x1="80" y1="95" x2="710" y2="95" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6,6"/>
+                <line x1="80" y1="155" x2="710" y2="155" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8,5"/>
+                <line x1="80" y1="215" x2="710" y2="215" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6,6"/>
+                <line x1="80" y1="275" x2="710" y2="275" stroke="#002B49" stroke-width="3.5"/>
+
+                <text x="68" y="42" text-anchor="end" font-family="Arial" font-size="18" font-weight="700" fill="#4A5568">4,0</text>
+                <text x="68" y="102" text-anchor="end" font-family="Arial" font-size="18" font-weight="700" fill="#4A5568">3,0</text>
+                <text x="68" y="162" text-anchor="end" font-family="Arial" font-size="17" font-weight="700" fill="#64748B">2,0</text>
+                <text x="68" y="222" text-anchor="end" font-family="Arial" font-size="18" font-weight="700" fill="#4A5568">1,0</text>
+                <text x="68" y="282" text-anchor="end" font-family="Arial" font-size="18" font-weight="700" fill="#002B49">0</text>
+
+                <rect x="135" y="173" width="110" height="102" rx="8" fill="#C62828"/>
+                <text x="190" y="160" text-anchor="middle" font-family="Arial" font-size="26" font-weight="900" fill="#C62828">1,7 / 4,0</text>
+                <text x="190" y="308" text-anchor="middle" font-family="Arial" font-size="18" font-weight="800" fill="#1A1A1A">Tiempo no lectivo</text>
+                <text x="190" y="330" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#C62828">Sobrecarga horaria</text>
+
+                <rect x="335" y="161" width="110" height="114" rx="8" fill="#D32F2F"/>
+                <text x="390" y="148" text-anchor="middle" font-family="Arial" font-size="26" font-weight="900" fill="#C62828">1,9 / 4,0</text>
+                <text x="390" y="308" text-anchor="middle" font-family="Arial" font-size="18" font-weight="800" fill="#1A1A1A">PAEDIS / UIE</text>
+                <text x="390" y="330" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#C62828">Respuesta tardía</text>
+
+                <rect x="535" y="83" width="110" height="192" rx="8" fill="#008080"/>
+                <text x="590" y="70" text-anchor="middle" font-family="Arial" font-size="26" font-weight="900" fill="#008080">&gt; 3,1 / 4,0</text>
+                <text x="590" y="308" text-anchor="middle" font-family="Arial" font-size="18" font-weight="800" fill="#1A1A1A">Demanda Co-diseño</text>
+                <text x="590" y="330" text-anchor="middle" font-family="Arial" font-size="15" font-weight="600" fill="#008080">Trabajo colegiado</text>
+              </svg>
+            </div>
+
+            <div class="paradoja-strip">
+              <h4>La Paradoja Formativa Detectada</h4>
+              <p>El <strong>100% de los docentes</strong> cursó capacitaciones virtuales asincrónicas en DUA; no obstante, el <strong>0% reportó impacto práctico</strong> en la enseñanza de las habilidades lingüísticas (<em>listening/speaking</em>), evidenciando ineficacia del perfeccionamiento teórico descontextualizado.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="caja">
+          <div class="caja-header teal">
+            <div class="caja-num">6</div>
+            <span>El Salto Paradigmático del Syllabus</span>
+          </div>
+          <div class="caja-body">
+            <div class="shift-grid">
+              <div class="shift-card shift-old">
+                <h5>❌ Tradicional Homogéneo</h5>
+                <div class="shift-flow">
+                  Contrato rígido y sancionatorio<br>↓<br>
+                  Adaptación reactiva caso a caso<br>↓<br>
+                  Apoyo condicionado a diagnóstico<br>↓<br>
+                  Aislamiento docente
+                </div>
+              </div>
+
+              <div class="shift-arrow">
+                <span>CHAT</span>
+                <svg width="56" height="44" viewBox="0 0 56 44" fill="none">
+                  <path d="M4 22H50M50 22L36 8M50 22L36 36" stroke="#002B49" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>DUA</span>
+              </div>
+
+              <div class="shift-card shift-new">
+                <h5>🌟 Inclusivo Propuesto</h5>
+                <div class="shift-flow">
+                  Guía mediadora de aprendizaje<br>↓<br>
+                  Accesibilidad universal planificada<br>↓<br>
+                  Evaluaciones equivalentes sin diagnóstico<br>↓<br>
+                  Co-diseño en red CAP
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ░░░░░░░░░░ COLUMNA 3: PROPUESTA FORMATIVA, SOSTENIBILIDAD E IMPACTO ░░░░░░░░░░ -->
+      <div class="column">
+        <div class="col-flag">Columna 3: Plan Piloto e Impacto</div>
+
+        <article class="caja">
+          <div class="caja-header">
+            <div class="caja-num">7</div>
+            <span>Curso Piloto B-Learning (40 Horas)</span>
+          </div>
+          <div class="caja-body">
+            <div class="course-stats">
+              <div class="cs-card">
+                <strong>20h + 20h</strong>
+                <span>Laboratorio de co-diseño en sede + Campus Virtual (<em>R=0,8806</em>; Apaza, 2021).</span>
+              </div>
+              <div class="cs-card">
+                <strong>Habilitante</strong>
+                <span>Obligatorio para nóveles antes de asumir aula (Ruffinelli et al., 2017; Sánchez et al., 2020).</span>
+              </div>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Módulos I y II:</strong> Marco de Derechos, Mapeo de BAP y Pautas DUA v2.2 aplicadas al idioma inglés.</li>
+              <li><strong>Módulos III y IV:</strong> Evaluación auténtica diversificada y Confección final del Syllabus institucional.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="caja">
+          <div class="caja-header teal">
+            <div class="caja-num">8</div>
+            <span>Comunidades CAP y Banco DUA</span>
+          </div>
+          <div class="caja-body">
+            <p class="txt">
+              <strong>Superación de la falta de tiempo:</strong> Creación de un <strong>Banco Abierto de Recursos DUA</strong> (textos graduados, audios con apoyo visual, consignas multimodales) para evitar la duplicidad de esfuerzo individual.
+            </p>
+            <div>
+              <div class="callout-title" style="font-size: 27pt;">Validación entre Pares (Escalera de Perkins y Wilson):</div>
+              <div class="ladder-row">
+                <div class="ladder-step">Clarificar</div>
+                <div class="ladder-step">Valorar</div>
+                <div class="ladder-step">Inquietudes</div>
+                <div class="ladder-step">Sugerencias</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="caja">
+          <div class="caja-header cyan">
+            <div class="caja-num">9</div>
+            <span>Mecanismos de Seguimiento e Impacto</span>
+          </div>
+          <div class="caja-body">
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="big">100%</div>
+                <div class="lbl">Nóveles habilitados (&ge;85% rúbrica DUA)</div>
+              </div>
+              <div class="kpi-box">
+                <div class="big">100%</div>
+                <div class="lbl">Syllabus con accesibilidad y opciones sumativas</div>
+              </div>
+              <div class="kpi-box">
+                <div class="big">+1.200</div>
+                <div class="lbl">Estudiantes (aulas de 35) y descongestión UIE</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="caja flex-fill">
+          <div class="caja-header">
+            <div class="caja-num">10</div>
+            <span>Referencias Clave (APA 7) y Dossier</span>
+          </div>
+          <div class="caja-body">
+            <div class="refs-qr-grid">
+              <ol class="apa-list">
+                <li>1. Apaza, D. E. (2021). <em>Horizontes. Revista de Investigación</em>, 5(19), 894–905.</li>
+                <li>2. CAST. (2018). <em>Universal Design for Learning Guidelines version 2.2</em>.</li>
+                <li>3. Echeita, G. y Ainscow, M. (2011). <em>Tejuelo</em>, 12, 26–46.</li>
+                <li>4. Gauthier, G., Banner, J., &amp; Winer, L. (2025). <em>Int. Journal for Academic Development</em>, 1–16.</li>
+                <li>5. Venegas-Ramos, L. y Sánchez Lara, R. (2024). <em>Rev. Latinoam. Ed. Inclusiva</em>, 18(1), 175–193.</li>
+              </ol>
+
+              <div class="qr-card" onclick="document.getElementById('file-qr').click()" title="Haz clic para insertar tu Código QR">
+                <img id="img-qr" src="qr-dossier.png" alt="QR Dossier" style="display:none;" />
+                <svg id="svg-qr" width="210" height="210" viewBox="0 0 36 36" fill="#002B49" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1.5" y="1.5" width="10" height="10" rx="1" fill="none" stroke="#002B49" stroke-width="2.2"/>
+                  <rect x="4.5" y="4.5" width="4" height="4"/>
+                  <rect x="24.5" y="1.5" width="10" height="10" rx="1" fill="none" stroke="#002B49" stroke-width="2.2"/>
+                  <rect x="27.5" y="4.5" width="4" height="4"/>
+                  <rect x="1.5" y="24.5" width="10" height="10" rx="1" fill="none" stroke="#002B49" stroke-width="2.2"/>
+                  <rect x="4.5" y="27.5" width="4" height="4"/>
+                  <rect x="15" y="2.5" width="3" height="3"/><rect x="19" y="5.5" width="3" height="3"/>
+                  <rect x="15" y="9.5" width="6" height="3"/><rect x="2.5" y="15" width="3" height="6"/>
+                  <rect x="8.5" y="15" width="4" height="3"/><rect x="15" y="15" width="6" height="6"/>
+                  <rect x="24" y="15" width="4" height="3"/><rect x="30.5" y="15" width="4" height="6"/>
+                  <rect x="15" y="24" width="3" height="4"/><rect x="20" y="24" width="5" height="3"/>
+                  <rect x="27" y="24" width="7" height="3"/><rect x="15" y="30" width="6" height="4"/>
+                  <rect x="24" y="29" width="4" height="5"/><rect x="30.5" y="30" width="4" height="4"/>
+                </svg>
+                <div class="qr-label">Dossier Curricular<br>y Anexo 1</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    function setZoom(z) {
+      document.getElementById('poster').style.zoom = z;
+    }
+
+    function toggleDuocBg() {
+      document.getElementById('duoc-frame').classList.toggle('dark-bg');
+    }
+
+    function loadImage(event, imgId, fallbackId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fallbackId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        if (fb) fb.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
